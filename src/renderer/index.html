@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AEGIS Command</title>
+
+  <!-- Cesium Base URL (must be set before Cesium.js loads) -->
+  <script src="js/cesium-config.js"></script>
+
+  <!-- Cesium Widget Styles -->
+  <link rel="stylesheet" href="../../node_modules/cesium/Build/Cesium/Widgets/widgets.css">
+
+  <!-- AEGIS Design System -->
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/video-forensics.css">
+
+  <!-- Google Fonts (bundled in production) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SCANLINE OVERLAY (CRT Effect)                   -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="scanline-overlay"></div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- APP SHELL                                       -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="aegis-shell">
+
+    <!-- ── TITLE BAR ── -->
+    <header class="titlebar" id="titlebar">
+      <div class="titlebar__left">
+        <div class="titlebar__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#00f0ff" stroke-width="1.5" fill="none"/>
+            <circle cx="12" cy="12" r="6" stroke="#00f0ff" stroke-width="1" fill="none" opacity="0.5"/>
+            <circle cx="12" cy="12" r="2" fill="#00f0ff"/>
+            <line x1="12" y1="2" x2="12" y2="6" stroke="#00f0ff" stroke-width="1" opacity="0.6"/>
+            <line x1="12" y1="18" x2="12" y2="22" stroke="#00f0ff" stroke-width="1" opacity="0.6"/>
+            <line x1="2" y1="12" x2="6" y2="12" stroke="#00f0ff" stroke-width="1" opacity="0.6"/>
+            <line x1="18" y1="12" x2="22" y2="12" stroke="#00f0ff" stroke-width="1" opacity="0.6"/>
+          </svg>
+        </div>
+        <span class="titlebar__name">AEGIS</span>
+        <span class="titlebar__tagline">AERIAL EVENT GLOBAL INTELLIGENCE SYSTEM</span>
+      </div>
+
+      <div class="titlebar__center">
+        <div class="titlebar__search">
+          <input type="text" id="globalSearch" class="search-input" placeholder="SEARCH SIGHTINGS, FEEDS, ANALYSES..." spellcheck="false">
+        </div>
+      </div>
+
+      <div class="titlebar__right">
+        <button class="titlebar__btn" id="btnAbout" title="About AEGIS">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+        </button>
+        <button class="titlebar__btn" id="btnSettings" title="Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+        <div class="titlebar__spacer"></div>
+        <button class="titlebar__window-btn" id="btnMinimize" title="Minimize">
+          <svg width="12" height="12" viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <button class="titlebar__window-btn" id="btnMaximize" title="Maximize">
+          <svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        </button>
+        <button class="titlebar__window-btn titlebar__window-btn--close" id="btnClose" title="Close">
+          <svg width="12" height="12" viewBox="0 0 12 12"><line x1="2" y1="2" x2="10" y2="10" stroke="currentColor" stroke-width="1.5"/><line x1="10" y1="2" x2="2" y2="10" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar" id="sidebar">
+      <!-- Navigation -->
+      <nav class="sidebar__nav">
+        <button class="sidebar__nav-item sidebar__nav-item--active" data-panel="globe" title="Globe View">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <span>GLOBE</span>
+        </button>
+        <button class="sidebar__nav-item" data-panel="sightings" title="Sightings Database">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4m10-10h-4M6 12H2m15.07-7.07l-2.83 2.83M9.76 14.24l-2.83 2.83m11.14 0l-2.83-2.83M9.76 9.76L6.93 6.93"/>
+          </svg>
+          <span>SIGHTINGS</span>
+        </button>
+        <button class="sidebar__nav-item" data-panel="analysis" title="Analysis Engine">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+          <span>ANALYSIS</span>
+        </button>
+        <button class="sidebar__nav-item" data-panel="video" title="Video Forensics">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/>
+          </svg>
+          <span>VIDEO</span>
+        </button>
+        <button class="sidebar__nav-item" data-panel="correlation" title="Correlation Matrix">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><line x1="8.5" y1="7.5" x2="15.5" y2="16.5"/><line x1="8.5" y1="16.5" x2="15.5" y2="7.5"/>
+          </svg>
+          <span>LINKS</span>
+        </button>
+        <button class="sidebar__nav-item" data-panel="feeds" title="Data Feeds">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M4 11a9 9 0 0 1 9 9m-9-4a4 4 0 0 1 4 4"/><circle cx="5" cy="19" r="1.5" fill="currentColor"/>
+          </svg>
+          <span>FEEDS</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Content Area -->
+      <div class="sidebar__content" id="sidebarContent">
+        <!-- Dynamic content loaded based on active nav item -->
+        <div class="sidebar__section" id="sidebarSection">
+          <div class="panel-header">
+            <div class="panel-header__indicator"></div>
+            <span class="panel-header__title">LIVE FEEDS</span>
+          </div>
+          <div class="sidebar__feed-list" id="feedList">
+            <!-- Feed items rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini Radar -->
+      <div class="sidebar__radar">
+        <div class="radar-display">
+          <div class="radar-crosshair"></div>
+          <div class="radar-sweep"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── MAIN WORKSPACE ── -->
+    <main class="workspace" id="workspace">
+      <!-- Globe Container -->
+      <div class="workspace__globe" id="globeContainer">
+        <!-- CesiumJS renders here -->
+        <div id="cesiumContainer" style="width:100%;height:100%;"></div>
+
+        <!-- Globe Toolbar Overlay -->
+        <div class="globe-toolbar" id="globeToolbar">
+          <div class="globe-toolbar__layers">
+            <button class="layer-toggle layer-toggle--active" data-layer="sightings">SIGHTINGS</button>
+            <button class="layer-toggle layer-toggle--active" data-layer="aircraft">AIRCRAFT</button>
+            <button class="layer-toggle" data-layer="military">MILITARY</button>
+            <button class="layer-toggle" data-layer="satellites">SATELLITES</button>
+            <button class="layer-toggle" data-layer="weather">WEATHER</button>
+            <button class="layer-toggle" data-layer="earthquakes">QUAKES</button>
+          </div>
+        </div>
+
+        <!-- HUD Overlay -->
+        <div class="globe-hud" id="globeHud">
+          <div class="globe-hud__top-left">
+            AEGIS COMMAND // GLOBAL THREAT MONITOR // <span id="hudClock"></span>
+          </div>
+          <div class="globe-hud__top-right">
+            <span class="data-value" id="hudAircraftCount">0</span> AIRCRAFT TRACKED
+          </div>
+          <div class="globe-hud__bottom-left">
+            <span id="hudCoords">---.----N ---.----E</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ── DETAIL PANEL ── -->
+    <aside class="detail-panel" id="detailPanel">
+      <div class="panel-header">
+        <div class="panel-header__indicator"></div>
+        <span class="panel-header__title">INTEL DETAIL</span>
+      </div>
+      <div class="detail-panel__body" id="detailBody">
+        <div class="detail-panel__empty">
+          <div class="scan-ring"></div>
+          <p class="label">SELECT AN ENTITY<br>ON THE GLOBE</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── TIMELINE ── -->
+    <div class="timeline-bar" id="timelineBar">
+      <div class="panel-header">
+        <div class="panel-header__indicator"></div>
+        <span class="panel-header__title">TEMPORAL ANALYSIS</span>
+        <span class="label" id="timelineRange">ALL TIME</span>
+      </div>
+      <div class="timeline-bar__canvas" id="timelineCanvas">
+        <!-- D3.js timeline renders here -->
+        <canvas id="timelineRender" style="width:100%;height:100%;"></canvas>
+      </div>
+    </div>
+
+    <!-- ── DATA TICKER ── -->
+    <div class="data-ticker" id="dataTicker">
+      <div class="data-ticker__label">LIVE</div>
+      <div class="data-ticker__track" id="tickerTrack">
+        <span class="ticker-item">
+          <span class="ticker-item__label">SYSTEM</span>
+          <span class="ticker-item__value">AEGIS INTELLIGENCE PLATFORM INITIALIZED</span>
+          <span class="ticker-item__separator">|</span>
+        </span>
+        <span class="ticker-item">
+          <span class="ticker-item__label">STATUS</span>
+          <span class="ticker-item__value">AWAITING DATA FEED CONNECTIONS</span>
+          <span class="ticker-item__separator">|</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- ── STATUS BAR ── -->
+    <footer class="status-bar" id="statusBar">
+      <div class="status-bar__left">
+        <span class="status-bar__item">
+          <span class="status-light status-light--unknown" id="statusEngine"></span>
+          ENGINE
+        </span>
+        <span class="status-bar__item">
+          <span class="status-light status-light--unknown" id="statusOllama"></span>
+          OLLAMA
+        </span>
+        <span class="status-bar__item">
+          <span class="status-light status-light--unknown" id="statusPython"></span>
+          PYTHON
+        </span>
+        <span class="status-bar__item">
+          <span id="statusFeedsCount">0</span>/11 FEEDS
+        </span>
+      </div>
+      <div class="status-bar__center">
+        <span class="status-bar__classification">UNCLASSIFIED</span>
+      </div>
+      <div class="status-bar__right">
+        <span class="status-bar__clock" id="statusClock">--:--:-- UTC</span>
+        <span class="status-bar__version">v1.0.0</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- MODALS                                          -->
+  <!-- ═══════════════════════════════════════════════ -->
+
+  <!-- About Modal -->
+  <div class="modal-overlay" id="aboutModal" style="display:none;">
+    <div class="modal glass-panel">
+      <div class="modal__header">
+        <span class="modal__title heading-display">ABOUT AEGIS</span>
+        <button class="modal__close" id="aboutClose">&times;</button>
+      </div>
+      <div class="modal__body">
+        <div class="modal__logo">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#00f0ff" stroke-width="1" fill="none"/>
+            <circle cx="12" cy="12" r="6" stroke="#00f0ff" stroke-width="0.75" fill="none" opacity="0.5"/>
+            <circle cx="12" cy="12" r="2.5" fill="#00f0ff"/>
+            <line x1="12" y1="2" x2="12" y2="6" stroke="#00f0ff" stroke-width="0.75" opacity="0.6"/>
+            <line x1="12" y1="18" x2="12" y2="22" stroke="#00f0ff" stroke-width="0.75" opacity="0.6"/>
+            <line x1="2" y1="12" x2="6" y2="12" stroke="#00f0ff" stroke-width="0.75" opacity="0.6"/>
+            <line x1="18" y1="12" x2="22" y2="12" stroke="#00f0ff" stroke-width="0.75" opacity="0.6"/>
+          </svg>
+        </div>
+        <h2 style="font-family:var(--font-display);color:var(--cyan);letter-spacing:0.15em;margin:16px 0 8px;">
+          AEGIS v1.0.0
+        </h2>
+        <p style="color:var(--text-secondary);font-size:13px;margin-bottom:16px;">
+          Aerial Event Global Intelligence System
+        </p>
+        <div class="data-readout" style="text-align:left;max-width:300px;margin:0 auto;">
+          <span class="data-readout__label">PLATFORM</span>
+          <span class="data-readout__value" id="aboutPlatform">--</span>
+          <span class="data-readout__label">ELECTRON</span>
+          <span class="data-readout__value" id="aboutElectron">--</span>
+          <span class="data-readout__label">CHROME</span>
+          <span class="data-readout__value" id="aboutChrome">--</span>
+          <span class="data-readout__label">NODE</span>
+          <span class="data-readout__value" id="aboutNode">--</span>
+        </div>
+        <p style="color:var(--text-muted);font-size:11px;margin-top:20px;">
+          Built by Jason Paul Michaels<br>
+          19 Python Analyzers | 11 Live Data Feeds | Ollama AI
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settingsModal" style="display:none;">
+    <div class="modal glass-panel" style="width:600px;">
+      <div class="modal__header">
+        <span class="modal__title heading-display">SETTINGS</span>
+        <button class="modal__close" id="settingsClose">&times;</button>
+      </div>
+      <div class="modal__body">
+        <div class="settings-group">
+          <div class="settings-group__title label">AI MODELS</div>
+          <div class="settings-row">
+            <span class="settings-row__label">Vision Model</span>
+            <input type="text" class="settings-input" id="settingVisionModel" value="qwen3-vl:8b">
+          </div>
+          <div class="settings-row">
+            <span class="settings-row__label">Text Model</span>
+            <input type="text" class="settings-input" id="settingTextModel" value="qwen3-nothink:8b">
+          </div>
+          <div class="settings-row">
+            <span class="settings-row__label">Embedding Model</span>
+            <input type="text" class="settings-input" id="settingEmbeddingModel" value="nomic-embed-text">
+          </div>
+          <div class="settings-row">
+            <span class="settings-row__label">Report Model</span>
+            <input type="text" class="settings-input" id="settingReportModel" value="qwen3:30b-nothink">
+          </div>
+        </div>
+        <div class="settings-group">
+          <div class="settings-group__title label">ANALYSIS</div>
+          <div class="settings-row">
+            <span class="settings-row__label">GPU Preferred</span>
+            <label class="toggle"><input type="checkbox" id="settingGpu" checked><span class="toggle__slider"></span></label>
+          </div>
+          <div class="settings-row">
+            <span class="settings-row__label">Max Concurrent Analyses</span>
+            <input type="number" class="settings-input settings-input--small" id="settingMaxConcurrent" value="3" min="1" max="10">
+          </div>
+        </div>
+        <div class="settings-group">
+          <div class="settings-group__title label">DATA FEEDS</div>
+          <div class="settings-row">
+            <span class="settings-row__label">Auto Refresh (minutes)</span>
+            <input type="number" class="settings-input settings-input--small" id="settingRefreshMin" value="60" min="1" max="1440">
+          </div>
+        </div>
+        <button class="action-btn action-btn--primary" id="btnSaveSettings" style="margin-top:16px;">SAVE CONFIGURATION</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alert Container -->
+  <div class="alert-container" id="alertContainer"></div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SCRIPTS                                         -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <script src="../../node_modules/cesium/Build/Cesium/Cesium.js"></script>
+  <script src="../../node_modules/echarts/dist/echarts.min.js"></script>
+  <script src="js/event-bus.js"></script>
+  <script src="js/globe.js"></script>
+  <script src="js/ui-controller.js"></script>
+  <script src="js/panel-manager.js"></script>
+  <script src="js/video-forensics.js"></script>
+  <script src="js/ai-assistant.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/renderer.js"></script>
+</body>
+</html>
