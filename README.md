@@ -1,3 +1,6 @@
+> **IN PROGRESS. USE AT YOUR OWN RISK.**
+> This project is unfinished and changes without notice.
+
 # AEGIS - Aerial Event Global Intelligence System
 
 A Palantir-style desktop intelligence platform for tracking, analyzing, and investigating Unidentified Aerial Phenomena (UAPs). Built with Electron and Python, AEGIS combines real-time aerospace data feeds, forensic media analysis, AI-powered classification, and link analysis into a single tactical command center interface.
