@@ -54,3 +54,4 @@ archive/
 *.db-wal
 *.db-shm
 *.sqlite3-journal
+x-autopilot/
