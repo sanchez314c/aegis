@@ -1,0 +1,38 @@
+JPM - Table of Contents for XenForo 2.3+
+=========================================
+
+INSTALL
+-------
+1. Upload the "src/addons/JPM" folder to your XenForo's "src/addons/" directory
+2. Go to Admin CP > Add-ons > Install/upgrade from archive
+   OR run: php cmd.php xf-addon:install JPM/Toc
+3. Done. BB codes are active immediately.
+
+USAGE
+-----
+Heading BB codes (use in posts):
+  [h1]Main Section[/h1]
+  [h2]Sub Section[/h2]
+  [h3]Detail[/h3]
+  [h4] through [h6] also available
+
+Table of Contents (place where you want the TOC):
+  [toc][/toc]
+
+The TOC auto-generates from all headings in the post.
+Needs at least 2 headings to render (otherwise hidden).
+
+Optional depth limit:
+  [toc depth=3][/toc]    -- only shows h1-h3
+
+Editor toolbar has icons for [toc] (list icon) and [h1]-[h3] (heading icon).
+
+UNINSTALL
+---------
+Admin CP > Add-ons > JPM - Table of Contents > Uninstall
+OR: php cmd.php xf-addon:uninstall JPM/Toc
+
+REQUIREMENTS
+------------
+XenForo 2.3.0 or newer
+PHP 8.0 or newer

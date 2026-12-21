@@ -1,0 +1,7 @@
+engine/data/
+portal/node_modules/
+portal/out/
+portal/dist/
+*.db
+.env
+__pycache__/

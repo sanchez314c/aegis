@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<bb_codes>
+    <bb_code bb_code_id="toc" bb_code_mode="callback" has_option="optional"
+        callback_class="JPM\Toc\BbCode\Toc" callback_method="renderToc"
+        trim_lines_after="2" plain_children="1" disable_smilies="1" disable_nl2br="1"
+        disable_autolink="1" allow_empty="1" allow_signature="0"
+        editor_icon_type="fa" editor_icon_value="list-ol" active="1">
+        <title><![CDATA[Table of Contents]]></title>
+        <example><![CDATA[[toc][/toc]]]></example>
+        <replace_html><![CDATA[]]></replace_html>
+        <replace_html_email><![CDATA[]]></replace_html_email>
+        <replace_text><![CDATA[]]></replace_text>
+    </bb_code>
+
+    <bb_code bb_code_id="h1" bb_code_mode="callback" has_option="no"
+        callback_class="JPM\Toc\BbCode\Toc" callback_method="renderH1"
+        trim_lines_after="1" plain_children="0" disable_smilies="0" disable_nl2br="0"
+        disable_autolink="0" allow_empty="0" allow_signature="0"
+        editor_icon_type="fa" editor_icon_value="heading" active="1">
+        <title><![CDATA[Heading 1]]></title>
+        <example><![CDATA[[h1]Section Title[/h1]]]></example>
+        <replace_html><![CDATA[]]></replace_html>
+        <replace_html_email><![CDATA[]]></replace_html_email>
+        <replace_text><![CDATA[]]></replace_text>
+    </bb_code>
+
+    <bb_code bb_code_id="h2" bb_code_mode="callback" has_option="no"
+        callback_class="JPM\Toc\BbCode\Toc" callback_method="renderH2"
+        trim_lines_after="1" plain_children="0" disable_smilies="0" disable_nl2br="0"
+        disable_autolink="0" allow_empty="0" allow_signature="0"
+        editor_icon_type="fa" editor_icon_value="heading" active="1">
+        <title><![CDATA[Heading 2]]></title>
+        <example><![CDATA[[h2]Sub Section[/h2]]]></example>
+        <replace_html><![CDATA[]]></replace_html>
+        <replace_html_email><![CDATA[]]></replace_html_email>
+        <replace_text><![CDATA[]]></replace_text>
+    </bb_code>
+
+    <bb_code bb_code_id="h3" bb_code_mode="callback" has_option="no"
+        callback_class="JPM\Toc\BbCode\Toc" callback_method="renderH3"
+        trim_lines_after="1" plain_children="0" disable_smilies="0" disable_nl2br="0"
+        disable_autolink="0" allow_empty="0" allow_signature="0"
+        editor_icon_type="fa" editor_icon_value="heading" active="1">
+        <title><![CDATA[Heading 3]]></title>
+        <example><![CDATA[[h3]Detail[/h3]]]></example>
+        <replace_html><![CDATA[]]></replace_html>
+        <replace_html_email><![CDATA[]]></replace_html_email>
+        <replace_text><![CDATA[]]></replace_text>
+    </bb_code>
+
+    <bb_code bb_code_id="h4" bb_code_mode="callback" has_option="no"
+        callback_class="JPM\Toc\BbCode\Toc" callback_method="renderH4"
+        trim_lines_after="1" plain_children="0" disable_smilies="0" disable_nl2br="0"
+        disable_autolink="0" allow_empty="0" allow_signature="0"
+        editor_icon_type="" editor_icon_value="" active="1">
+        <title><![CDATA[Heading 4]]></title>
+        <example><![CDATA[[h4]Minor Detail[/h4]]]></example>
+        <replace_html><![CDATA[]]></replace_html>
+        <replace_html_email><![CDATA[]]></replace_html_email>
+        <replace_text><![CDATA[]]></replace_text>
+    </bb_code>
+
+    <bb_code bb_code_id="h5" bb_code_mode="callback" has_option="no"
+        callback_class="JPM\Toc\BbCode\Toc" callback_method="renderH5"
+        trim_lines_after="1" plain_children="0" disable_smilies="0" disable_nl2br="0"
+        disable_autolink="0" allow_empty="0" allow_signature="0"
+        editor_icon_type="" editor_icon_value="" active="1">
+        <title><![CDATA[Heading 5]]></title>
+        <example><![CDATA[[h5]Fine Detail[/h5]]]></example>
+        <replace_html><![CDATA[]]></replace_html>
+        <replace_html_email><![CDATA[]]></replace_html_email>
+        <replace_text><![CDATA[]]></replace_text>
+    </bb_code>
+
+    <bb_code bb_code_id="h6" bb_code_mode="callback" has_option="no"
+        callback_class="JPM\Toc\BbCode\Toc" callback_method="renderH6"
+        trim_lines_after="1" plain_children="0" disable_smilies="0" disable_nl2br="0"
+        disable_autolink="0" allow_empty="0" allow_signature="0"
+        editor_icon_type="" editor_icon_value="" active="1">
+        <title><![CDATA[Heading 6]]></title>
+        <example><![CDATA[[h6]Finest Detail[/h6]]]></example>
+        <replace_html><![CDATA[]]></replace_html>
+        <replace_html_email><![CDATA[]]></replace_html_email>
+        <replace_text><![CDATA[]]></replace_text>
+    </bb_code>
+</bb_codes>

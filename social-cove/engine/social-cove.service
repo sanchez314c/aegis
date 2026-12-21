@@ -1,0 +1,15 @@
+[Unit]
+Description=Social Cove Engine
+After=network.target
+
+[Service]
+Type=simple
+User=heathen-admin
+WorkingDirectory=/media/heathen-admin/RAID/Development/Projects/portfolio/00-ACTIVE/social-cove/engine
+ExecStart=/home/heathen-admin/miniconda3/bin/python -m uvicorn social_cove.main:app --host 0.0.0.0 --port 8420
+Restart=on-failure
+RestartSec=10
+Environment=SOCIAL_COVE_EMBEDDING_DEVICE=cuda
+
+[Install]
+WantedBy=multi-user.target

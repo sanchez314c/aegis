@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template_modifications>
+    <modification type="public" template="core.less" modification_key="jpm_toc_css"
+        description="JPM TOC styles" execution_order="10" enabled="1" action="preg_replace">
+        <find><![CDATA[/$/]]></find>
+        <replace><![CDATA[
+@import (inline) "jpm_toc.less";
+]]></replace>
+    </modification>
+</template_modifications>

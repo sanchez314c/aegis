@@ -1,0 +1,144 @@
+/* ============================================================================
+   SOCIAL COVE — Design Tokens
+   Neo-Noir Glass Monitor (canonical base) + Social Cove extension.
+   Single source of truth for color, type, spacing, radius, shadow, motion.
+   Do not hardcode hex outside this file.
+   ============================================================================ */
+
+:root {
+  /* ── Backgrounds ─────────────────────────────────────────────── */
+  --bg-void: #0a0b0e;
+  --bg-surface: #111214;
+  --bg-card: #141518;
+  --bg-card-hover: #1a1b1f;
+  --bg-sidebar: #0d0e10;
+  --bg-tertiary: #18191c;
+  --bg-input: #18191c;
+  --bg-modal: rgba(10, 11, 14, 0.94);
+
+  /* ── Typography colors ───────────────────────────────────────── */
+  --text-primary: #e8e8ec;      /* 14.94:1 on bg-card */
+  --text-secondary: #9a9aa6;    /* 6.56:1 */
+  /* WCAG AA OVERRIDE: canonical Neo-Noir --text-muted is #5c5c6a (2.78:1, FAILS AA).
+     Bumped to #8a8a9a (5.38:1) so muted text (timestamps, token counts, taglines)
+     clears 4.5:1 body text. Decorative-only separators use --text-dim. */
+  --text-muted: #8a8a9a;        /* 5.38:1 — WCAG AA compliant */
+  --text-muted-canonical: #5c5c6a; /* original canon, decorative/large use only */
+  --text-dim: #44444e;          /* decorative separators only — never body text */
+  --text-heading: #f4f4f7;
+  --text-accent: #14b8a6;
+  --text-inverse: #0a0b0e;
+
+  /* ── Accents ─────────────────────────────────────────────────── */
+  --accent-teal: #14b8a6;       /* 7.33:1 */
+  --accent-teal-dim: rgba(20, 184, 166, 0.12);
+  --accent-teal-glow: rgba(20, 184, 166, 0.25);
+  --accent-teal-hover: #0d9488;
+  --accent-blue: #06b6d4;
+  --accent-purple: #8b5cf6;
+
+  /* ── Status ──────────────────────────────────────────────────── */
+  --success: #10b981;           /* 7.20:1 */
+  --warning: #f59e0b;           /* 8.50:1 */
+  --error: #ef4444;             /* 4.85:1 — short labels only, not paragraphs */
+
+  /* ── Borders ─────────────────────────────────────────────────── */
+  --border-subtle: #1e1e24;
+  --border-light: #2a2a30;
+  --border-glow: rgba(20, 184, 166, 0.25);
+  --border-focus: #14b8a6;
+
+  /* ── Gradients ───────────────────────────────────────────────── */
+  --gradient-card: linear-gradient(145deg, #141518, #18191c);
+  --gradient-sidebar: linear-gradient(180deg, #0d0e10, #0a0b0e);
+  --gradient-bg: linear-gradient(160deg, #0a0b0e, #0f1012);
+  --gradient-button: linear-gradient(135deg, #14b8a6, #0d9488);
+
+  /* ── Shadows (ALWAYS layered — never single) ─────────────────── */
+  --shadow-card:
+    0 2px 4px rgba(0, 0, 0, 0.15),
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    0 8px 24px rgba(0, 0, 0, 0.15);
+  --shadow-card-hover:
+    0 4px 8px rgba(0, 0, 0, 0.2),
+    0 8px 24px rgba(0, 0, 0, 0.25),
+    0 16px 44px rgba(0, 0, 0, 0.2);
+  --shadow-xl:
+    0 4px 8px rgba(0, 0, 0, 0.15),
+    0 8px 16px rgba(0, 0, 0, 0.15),
+    0 16px 32px rgba(0, 0, 0, 0.2),
+    0 32px 64px rgba(0, 0, 0, 0.25);
+  --shadow-glow: 0 0 16px rgba(20, 184, 166, 0.15);
+  --shadow-glow-strong: 0 0 24px rgba(20, 184, 166, 0.25);
+
+  /* ── Glass ───────────────────────────────────────────────────── */
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.03);   /* subtle white shimmer, NOT a hard line */
+  --glass-highlight: rgba(255, 255, 255, 0.06);
+
+  /* ── Radius ──────────────────────────────────────────────────── */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-card: 14px;
+  --radius-button: 10px;
+  --radius-input: 10px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* ── Spacing (4px base) ──────────────────────────────────────── */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* ── Motion ──────────────────────────────────────────────────── */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 350ms ease;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-enter: var(--ease-out-expo);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ── Font stacks ─────────────────────────────────────────────── */
+  --font-sans: 'Inter', 'SF Pro Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace;
+
+  /* ── Type scale (rem + line-height) ──────────────────────────── */
+  --fs-xs: 0.6875rem;   --lh-xs: 1rem;        /* 11px — meta/timestamp/version */
+  --fs-sm: 0.8125rem;   --lh-sm: 1.25rem;     /* 13px — HUD chip, model-name */
+  --fs-base: 0.9375rem; --lh-base: 1.55rem;   /* 15px — message body */
+  --fs-md: 1rem;        --lh-md: 1.6rem;      /* 16px */
+  --fs-lg: 1.125rem;    --lh-lg: 1.7rem;      /* 18px */
+  --fs-xl: 1.375rem;    --lh-xl: 1.85rem;     /* 22px */
+  --fs-2xl: 1.75rem;    --lh-2xl: 2.1rem;     /* 28px */
+  --fs-3xl: 2.25rem;    --lh-3xl: 2.6rem;     /* 36px */
+  --fs-4xl: 3rem;       --lh-4xl: 3.3rem;     /* 48px */
+
+  --ls-label: 0.08em;        /* uppercase section labels */
+  --ls-hud: 0.02em;          /* tabular HUD legibility */
+  --fw-body: 400; --fw-meta: 500; --fw-label: 600; --fw-heading: 650;
+  --fvn-tabular: tabular-nums;
+
+  /* ── Layout dimensions ───────────────────────────────────────── */
+  --titlebar-h: 48px;
+  --statusbar-h: 28px;
+  --body-pad: 16px;
+
+  /* ========================================================================
+     SOCIAL COVE EXTENSION — app-specific tokens
+     ======================================================================== */
+  --cove-ripeness-low: #4a5568;
+  --cove-ripeness-mid: #f59e0b;
+  --cove-ripeness-high: #14b8a6;
+  --cove-sensitivity-public: #10b981;
+  --cove-sensitivity-caution: #f59e0b;
+  --cove-sensitivity-blocked: #ef4444;
+  --cove-arc-flash: #06b6d4;
+  --cove-arc-standard: #8b5cf6;
+  --cove-arc-saga: #f59e0b;
+  --treemap-warm: #14b8a6;
+  --treemap-cool: #4a5568;
+}

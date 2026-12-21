@@ -1,0 +1,16 @@
+{
+    "legacy_addon_id": "",
+    "title": "JPM - Table of Contents",
+    "description": "Adds [toc] and [h1]-[h6] BB codes for auto-generated table of contents in posts",
+    "version_id": 1000070,
+    "version_string": "1.0.0",
+    "dev": "JPM",
+    "dev_url": "",
+    "faq_url": "",
+    "support_url": "",
+    "extra_urls": [],
+    "require": {
+        "XF": [2030070, "XenForo 2.3.0+"]
+    },
+    "icon": "fa-list-ol"
+}
